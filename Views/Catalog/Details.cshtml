@@ -1,0 +1,46 @@
+@model PrimeVideo.Models.Content
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-4">
+    <a asp-action="Index" class="btn btn-link px-0 mb-3">&larr; Volver al catálogo</a>
+    <article class="card shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+            <p class="text-info text-uppercase fw-semibold mb-2">@Model.ContentType</p>
+            <h1 class="card-title mb-4">@Model.Title</h1>
+
+            <dl class="row">
+                <dt class="col-sm-3">Año de lanzamiento</dt>
+                <dd class="col-sm-9">@(Model.ReleaseYear?.ToString() ?? "Sin dato")</dd>
+                <dt class="col-sm-3">Clasificación</dt>
+                <dd class="col-sm-9">@(Model.Rating ?? "Sin clasificación")</dd>
+                <dt class="col-sm-3">Fecha de incorporación</dt>
+                <dd class="col-sm-9">@(Model.DateAdded?.ToString("dd/MM/yyyy") ?? "Sin dato")</dd>
+                <dt class="col-sm-3">Duración</dt>
+                <dd class="col-sm-9">@(Model.DurationText ?? (Model.DurationValue is null ? "Sin dato" : $"{Model.DurationValue} {Model.DurationUnit}"))</dd>
+                <dt class="col-sm-3">Países</dt>
+                <dd class="col-sm-9">@(Model.Countries.Count == 0 ? "Sin dato" : string.Join(", ", Model.Countries.Select(country => country.Name)))</dd>
+                <dt class="col-sm-3">Géneros</dt>
+                <dd class="col-sm-9">@(Model.Genres.Count == 0 ? "Sin dato" : string.Join(", ", Model.Genres.Select(genre => genre.Name)))</dd>
+                <dt class="col-sm-3">Reparto y dirección</dt>
+                <dd class="col-sm-9">
+                    @if (Model.ContentPeople.Count == 0)
+                    {
+                        <span>Sin dato</span>
+                    }
+                    else
+                    {
+                        @string.Join(", ", Model.ContentPeople.OrderBy(credit => credit.CreditOrder).Select(credit => $"{credit.Person.Name} ({credit.Role})"))
+                    }
+                </dd>
+            </dl>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <h2 class="h5 mt-4">Descripción</h2>
+                <p class="mb-0">@Model.Description</p>
+            }
+        </div>
+    </article>
+</div>

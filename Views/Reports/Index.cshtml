@@ -1,0 +1,63 @@
+@model PrimeVideo.Models.CatalogReportsViewModel
+@{
+    ViewData["Title"] = "Reportes del catálogo";
+}
+
+<div class="container py-4">
+    <p class="text-info text-uppercase fw-semibold mb-1">PrimeVideo</p>
+    <h1 class="mb-4">Reportes del catálogo</h1>
+
+    <section class="mb-5" aria-labelledby="report-type-title">
+        <h2 id="report-type-title" class="h4">Distribución del catálogo</h2>
+        <p class="text-secondary">Cantidad de películas y series agrupadas por tipo de contenido.</p>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Tipo de contenido</th>
+                        <th scope="col">Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var row in Model.ContentByType)
+                {
+                    <tr>
+                        <th scope="row">@row.ContentType</th>
+                        <td>@row.Count</td>
+                    </tr>
+                }
+                </tbody>
+                <tfoot>
+                    <tr class="fw-semibold">
+                        <th scope="row">Total</th>
+                        <td>@Model.ContentByType.Sum(row => row.Count)</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="report-year-title">
+        <h2 id="report-year-title" class="h4">Años con mayor cantidad de contenido</h2>
+        <p class="text-secondary">Los cinco años con más títulos. Los registros sin año se excluyen.</p>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Año de lanzamiento</th>
+                        <th scope="col">Cantidad de títulos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var row in Model.TopReleaseYears)
+                {
+                    <tr>
+                        <th scope="row">@row.ReleaseYear</th>
+                        <td>@row.Count</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

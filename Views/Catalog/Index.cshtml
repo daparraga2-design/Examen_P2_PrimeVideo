@@ -1,0 +1,77 @@
+@model IReadOnlyList<PrimeVideo.Models.Content>
+@{
+    ViewData["Title"] = "Catálogo";
+    var search = (string?)ViewBag.Search;
+    var page = (int)ViewBag.Page;
+    var pageCount = (int)ViewBag.PageCount;
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <p class="text-info text-uppercase fw-semibold mb-1">PrimeVideo</p>
+            <h1 class="mb-0">Películas y series</h1>
+        </div>
+        <span class="text-secondary">@ViewBag.TotalCount títulos</span>
+    </div>
+
+    <form asp-controller="Catalog" asp-action="Index" method="get" class="row g-2 mb-4">
+        <div class="col-sm-9 col-lg-10">
+            <label for="search" class="visually-hidden">Buscar por título o tipo</label>
+            <input id="search" name="search" value="@search" class="form-control" placeholder="Buscar por título o tipo, por ejemplo Movie o TV Show" />
+        </div>
+        <div class="col-sm-3 col-lg-2 d-grid">
+            <button class="btn btn-primary" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-secondary">No se encontraron títulos con ese criterio.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Año</th>
+                        <th scope="col">Clasificación</th>
+                        <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <th scope="row">@item.Title</th>
+                        <td>@item.ContentType</td>
+                        <td>@(item.ReleaseYear?.ToString() ?? "—")</td>
+                        <td>@(item.Rating ?? "Sin clasificación")</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Detalles</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        @if (pageCount > 1)
+        {
+            <nav aria-label="Páginas del catálogo">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(page <= 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-search="@search" asp-route-page="@(page - 1)">Anterior</a>
+                    </li>
+                    <li class="page-item disabled"><span class="page-link">Página @(page) de @pageCount</span></li>
+                    <li class="page-item @(page >= pageCount ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-search="@search" asp-route-page="@(page + 1)">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    }
+</div>

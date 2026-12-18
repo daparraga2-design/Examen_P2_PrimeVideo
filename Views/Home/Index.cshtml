@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">PrimeVideo</h1>
+    @if (ViewBag.DatabaseConnected == true)
+    {
+        <p class="text-success">Conexión a PostgreSQL correcta.</p>
+        <p>Películas y series registradas: <strong>@ViewBag.ContentCount</strong></p>
+        <a asp-controller="Catalog" asp-action="Index" class="btn btn-primary mt-2">Explorar catálogo</a>
+    }
+    else
+    {
+        <p class="text-danger">No se pudo conectar a PostgreSQL. Revisa el servicio y la cadena de conexión.</p>
+    }
+</div>

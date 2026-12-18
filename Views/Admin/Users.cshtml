@@ -1,0 +1,39 @@
+@model PrimeVideo.Models.AdminUserViewModel
+@{
+    ViewData["Title"] = "Administrar usuarios";
+}
+
+<div class="container py-4">
+    <h1>Administrar usuarios y roles</h1>
+    <p class="text-secondary">Solo un Administrador puede asignar los roles disponibles.</p>
+    @if (TempData["RoleMessage"] is string message)
+    {
+        <div class="alert alert-info" role="status">@message</div>
+    }
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th scope="col">Correo</th><th scope="col">Rol actual</th><th scope="col">Asignar rol</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <th scope="row">@user.Email</th>
+                    <td>@user.Role</td>
+                    <td>
+                        <form asp-action="AssignRole" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <select name="role" class="form-select" aria-label="Rol para @user.Email">
+                                <option value="Consulta" selected="@(user.Role == "Consulta")">Consulta</option>
+                                <option value="Administrador" selected="@(user.Role == "Administrador")">Administrador</option>
+                            </select>
+                            <button class="btn btn-outline-primary text-nowrap" type="submit">Guardar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
